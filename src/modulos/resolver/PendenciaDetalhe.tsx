@@ -13,8 +13,10 @@ export default function PendenciaDetalhe({ id, onVoltar }: { id: string; onVolta
     coluna: 'id',
     valor: id,
   })
-  const { dados: cats } = useTabela<CategoriaResolver>('categorias_resolver', { ordem: 'ordem' })
+  const { dados: todasCats } = useTabela<CategoriaResolver>('categorias_resolver', { ordem: 'ordem' })
   const p = dados[0]
+  const tarefa = p?.tipo === 'tarefa'
+  const cats = todasCats.filter((c) => (c.tipo ?? 'pendencia') === (tarefa ? 'tarefa' : 'pendencia'))
 
   const [titulo, setTitulo] = useState('')
   const [descricao, setDescricao] = useState('')
@@ -133,7 +135,7 @@ export default function PendenciaDetalhe({ id, onVoltar }: { id: string; onVolta
           <label className="label">Observações</label>
           <textarea
             className="input min-h-24"
-            placeholder="Detalhes, telefone, número do protocolo…"
+            placeholder={tarefa ? 'Detalhes, passo a passo, produtos…' : 'Detalhes, telefone, número do protocolo…'}
             value={descricao}
             onChange={(e) => setDescricao(e.target.value)}
           />
@@ -151,12 +153,12 @@ export default function PendenciaDetalhe({ id, onVoltar }: { id: string; onVolta
             </select>
           </div>
           <div>
-            <label className="label">Prazo</label>
+            <label className="label">{tarefa ? 'Para quando' : 'Prazo'}</label>
             <input type="date" className="input px-3" value={prazo} onChange={(e) => setPrazo(e.target.value)} />
           </div>
         </div>
         <div>
-          <label className="label">Quem resolve</label>
+          <label className="label">{tarefa ? 'Quem faz' : 'Quem resolve'}</label>
           <SeletorResponsavel perfis={perfis} valor={quem} onChange={setQuem} />
         </div>
         <button type="submit" className="btn-primary w-full">
@@ -167,7 +169,7 @@ export default function PendenciaDetalhe({ id, onVoltar }: { id: string; onVolta
       <Anexos origem="pendencia" origemId={p.id} />
 
       <button onClick={() => void excluir()} className="btn w-full bg-rose-50 text-rose-600">
-        Excluir item
+        {tarefa ? 'Excluir tarefa' : 'Excluir item'}
       </button>
     </div>
   )

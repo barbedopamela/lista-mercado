@@ -68,17 +68,21 @@ export const NOME_STATUS: Record<Status, string> = {
   finalizada: 'Finalizada',
 }
 
+export type TipoPendencia = 'pendencia' | 'tarefa'
+
 export type CategoriaResolver = {
   id: string
   nome: string
   emoji: string | null
   ordem: number
+  tipo: TipoPendencia
 }
 
 export type StatusPendencia = 'pendente' | 'feita'
 
 export type Pendencia = {
   id: string
+  tipo: TipoPendencia
   titulo: string
   descricao: string | null
   categoria_id: string | null

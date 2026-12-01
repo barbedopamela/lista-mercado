@@ -54,8 +54,17 @@ export default function Ajustes() {
       <EditorLista
         titulo="Categorias de “A resolver”"
         tabela="categorias_resolver"
-        itens={catsResolver}
+        itens={catsResolver.filter((c) => (c.tipo ?? 'pendencia') === 'pendencia')}
         comEmoji
+        extra={{ tipo: 'pendencia' }}
+        onMudou={() => void recCatsResolver()}
+      />
+      <EditorLista
+        titulo="Categorias de tarefas"
+        tabela="categorias_resolver"
+        itens={catsResolver.filter((c) => c.tipo === 'tarefa')}
+        comEmoji
+        extra={{ tipo: 'tarefa' }}
         onMudou={() => void recCatsResolver()}
       />
       <EditorLista
